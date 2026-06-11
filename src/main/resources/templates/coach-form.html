@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Form Coach</title>
+
+    <style>
+
+        body{
+            font-family: Arial, sans-serif;
+            background:#f4f6f9;
+            margin:0;
+            padding:30px;
+        }
+
+        .container{
+            max-width:500px;
+            margin:auto;
+            background:white;
+            padding:25px;
+            border-radius:10px;
+            box-shadow:0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        h2{
+            text-align:center;
+            color:#1e3a8a;
+        }
+
+        label{
+            font-weight:bold;
+        }
+
+        input{
+            width:100%;
+            padding:10px;
+            margin-top:5px;
+            margin-bottom:15px;
+            box-sizing:border-box;
+            border:1px solid #ccc;
+            border-radius:5px;
+        }
+
+        button{
+            background:#2563eb;
+            color:white;
+            border:none;
+            padding:10px 20px;
+            border-radius:5px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#1d4ed8;
+        }
+
+        .back{
+            margin-left:10px;
+            text-decoration:none;
+        }
+
+    </style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Form Coach</h2>
+
+    <form th:action="@{/coach/save}"
+          th:object="${coach}"
+          method="post">
+
+        <input type="hidden" th:field="*{id}">
+
+        <label>Nama Coach</label>
+        <input type="text"
+               th:field="*{nama}"
+               required>
+
+        <label>Spesialisasi</label>
+        <input type="text"
+               th:field="*{spesialisasi}"
+               required>
+
+        <label>No HP</label>
+        <input type="text"
+               th:field="*{noHp}"
+               required>
+
+        <button type="submit">
+            Simpan
+        </button>
+
+        <a href="/coach" class="back">
+            Kembali
+        </a>
+
+    </form>
+
+</div>
+
+</body>
+</html>

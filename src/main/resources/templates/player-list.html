@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Data Player</title>
+
+    <style>
+
+        body{
+            font-family: Arial, sans-serif;
+            margin:30px;
+            background:#f4f6f9;
+        }
+
+        h2{
+            margin-bottom:20px;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            background:white;
+        }
+
+        th, td{
+            border:1px solid #ddd;
+            padding:12px;
+            text-align:center;
+        }
+
+        th{
+            background:#2563eb;
+            color:white;
+        }
+
+        .btn{
+            padding:8px 12px;
+            text-decoration:none;
+            color:white;
+            border-radius:5px;
+        }
+
+        .tambah{
+            background:green;
+        }
+
+        .edit{
+            background:orange;
+        }
+
+        .hapus{
+            background:red;
+        }
+
+        .dashboard{
+            background:#2563eb;
+        }
+
+    </style>
+
+</head>
+<body>
+
+<h2>🏀 Data Player Club Evolution</h2>
+
+<a href="/players/new" class="btn tambah">
+    + Tambah Player
+</a>
+
+<a href="/dashboard" class="btn dashboard">
+    Dashboard
+</a>
+
+<br><br>
+
+<table>
+
+    <tr>
+        <th>ID</th>
+        <th>Nama Player</th>
+        <th>No Punggung</th>
+        <th>Posisi</th>
+        <th>Tinggi (cm)</th>
+        <th>Berat (kg)</th>
+        <th>Tanggal Lahir</th>
+        <th>Aksi</th>
+    </tr>
+
+    <tr th:each="player : ${players}">
+
+        <td th:text="${player.id}"></td>
+
+        <td th:text="${player.nama}"></td>
+
+        <td th:text="${player.nomorPunggung}"></td>
+
+        <td th:text="${player.posisi}"></td>
+
+        <td th:text="${player.tinggiBadan}"></td>
+
+        <td th:text="${player.beratBadan}"></td>
+
+        <td th:text="${player.tanggalLahir}"></td>
+
+        <td>
+
+            <a th:href="@{/players/edit/{id}(id=${player.id})}"
+               class="btn edit">
+                Edit
+            </a>
+
+            <a th:href="@{/players/delete/{id}(id=${player.id})}"
+               class="btn hapus"
+               onclick="return confirm('Yakin ingin menghapus player ini?')">
+                Hapus
+            </a>
+
+        </td>
+
+    </tr>
+
+</table>
+
+</body>
+</html>

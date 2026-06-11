@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Data Coach</title>
+
+    <style>
+
+        body{
+            font-family: Arial, sans-serif;
+            margin:30px;
+            background:#f4f6f9;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            background:white;
+        }
+
+        th, td{
+            border:1px solid #ddd;
+            padding:12px;
+            text-align:center;
+        }
+
+        th{
+            background:#2563eb;
+            color:white;
+        }
+
+        .btn{
+            padding:8px 12px;
+            text-decoration:none;
+            color:white;
+            border-radius:5px;
+        }
+
+        .tambah{
+            background:green;
+        }
+
+        .edit{
+            background:orange;
+        }
+
+        .hapus{
+            background:red;
+        }
+
+        .dashboard{
+            background:#2563eb;
+        }
+
+    </style>
+
+</head>
+<body>
+
+<h2>🏀 Data Coach Club Evolution</h2>
+
+<a href="/coach/new" class="btn tambah">
+    + Tambah Coach
+</a>
+
+<a href="/dashboard" class="btn dashboard">
+    Dashboard
+</a>
+
+<br><br>
+
+<table>
+
+    <tr>
+        <th>ID</th>
+        <th>Nama Coach</th>
+        <th>Spesialisasi</th>
+        <th>No HP</th>
+        <th>Aksi</th>
+    </tr>
+
+    <tr th:each="coach : ${coaches}">
+
+        <td th:text="${coach.id}"></td>
+        <td th:text="${coach.nama}"></td>
+        <td th:text="${coach.spesialisasi}"></td>
+        <td th:text="${coach.noHp}"></td>
+
+        <td>
+
+            <a th:href="@{/coach/edit/{id}(id=${coach.id})}"
+               class="btn edit">
+                Edit
+            </a>
+
+            <a th:href="@{/coach/delete/{id}(id=${coach.id})}"
+               class="btn hapus"
+               onclick="return confirm('Yakin ingin menghapus coach ini?')">
+                Hapus
+            </a>
+
+        </td>
+
+    </tr>
+
+</table>
+
+</body>
+</html>
