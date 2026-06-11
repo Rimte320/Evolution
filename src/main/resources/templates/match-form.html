@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Form Match</title>
+
+    <style>
+        body{
+            font-family: Arial;
+            margin:40px;
+        }
+
+        input, select{
+            width:300px;
+            padding:10px;
+            margin-bottom:10px;
+        }
+
+        textarea{
+            width:300px;
+            height:80px;
+        }
+
+        button{
+            padding:10px 20px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Form Match</h2>
+
+<form th:action="@{/matches/save}"
+      th:object="${match}"
+      method="post">
+
+    <input type="hidden" th:field="*{id}">
+
+    <label>Nama Lawan</label><br>
+    <input type="text" th:field="*{lawan}">
+    <br>
+
+    <label>Tanggal Match</label><br>
+    <input type="date" th:field="*{tanggalMatch}">
+    <br>
+
+    <label>Lokasi</label><br>
+    <input type="text" th:field="*{lokasi}">
+    <br>
+
+    <label>Skor Evolution</label><br>
+    <input type="number" th:field="*{skorEvolution}">
+    <br>
+
+    <label>Skor Lawan</label><br>
+    <input type="number" th:field="*{skorLawan}">
+    <br>
+
+    <label>Status</label><br>
+    <select th:field="*{status}">
+        <option value="Menang">Menang</option>
+        <option value="Kalah">Kalah</option>
+        <option value="Draw">Draw</option>
+        <option value="Belum Main">Belum Main</option>
+    </select>
+
+    <br><br>
+
+    <label>Keterangan</label><br>
+    <textarea th:field="*{keterangan}"></textarea>
+
+    <br><br>
+
+    <button type="submit">Simpan</button>
+
+</form>
+
+<br>
+
+<a href="/matches">Kembali</a>
+
+</body>
+</html>
