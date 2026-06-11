@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Form Statistic</title>
+
+    <style>
+        body{
+            font-family: Arial;
+            margin:40px;
+        }
+
+        input, select{
+            width:300px;
+            padding:10px;
+            margin-bottom:10px;
+        }
+
+        button{
+            padding:10px 20px;
+        }
+    </style>
+
+</head>
+<body>
+
+<h2>Form Statistic</h2>
+
+<form th:action="@{/statistics/save}"
+      th:object="${statistic}"
+      method="post">
+
+    <input type="hidden" th:field="*{id}">
+
+    <label>Player</label><br>
+
+    <select th:field="*{player}">
+        <option th:each="player : ${players}"
+                th:value="${player.id}"
+                th:text="${player.nama}">
+        </option>
+    </select>
+
+    <br>
+
+    <label>Match</label><br>
+
+    <select th:field="*{match}">
+        <option th:each="match : ${matches}"
+                th:value="${match.id}"
+                th:text="${match.lawan}">
+        </option>
+    </select>
+
+    <br>
+
+    <label>Points</label><br>
+    <input type="number" th:field="*{points}">
+    <br>
+
+    <label>Assists</label><br>
+    <input type="number" th:field="*{assists}">
+    <br>
+
+    <label>Rebounds</label><br>
+    <input type="number" th:field="*{rebounds}">
+    <br><br>
+
+    <button type="submit">
+        Simpan
+    </button>
+
+</form>
+
+<br>
+
+<a href="/statistics">
+    Kembali
+</a>
+
+</body>
+</html>

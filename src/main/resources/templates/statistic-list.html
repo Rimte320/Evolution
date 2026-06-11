@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Data Statistic</title>
+
+    <style>
+
+        body{
+            font-family: Arial;
+            margin:40px;
+        }
+
+        table{
+            width:100%;
+            border-collapse: collapse;
+        }
+
+        th, td{
+            border:1px solid black;
+            padding:10px;
+            text-align:center;
+        }
+
+        th{
+            background:#ddd;
+        }
+
+        .btn{
+            padding:8px 12px;
+            text-decoration:none;
+            color:white;
+            border-radius:5px;
+        }
+
+        .tambah{
+            background:green;
+        }
+
+        .edit{
+            background:orange;
+        }
+
+        .hapus{
+            background:red;
+        }
+
+    </style>
+
+</head>
+<body>
+
+<h2>Data Statistic</h2>
+
+<a href="/statistics/new"
+   class="btn tambah">
+   Tambah Statistic
+</a>
+
+<br><br>
+
+<table>
+
+<tr>
+    <th>ID</th>
+    <th>Player</th>
+    <th>Match</th>
+    <th>Points</th>
+    <th>Assists</th>
+    <th>Rebounds</th>
+    <th>Aksi</th>
+</tr>
+
+<tr th:each="stat : ${statistics}">
+
+    <td th:text="${stat.id}"></td>
+
+    <td th:text="${stat.player.nama}"></td>
+
+    <td th:text="${stat.match.lawan}"></td>
+
+    <td th:text="${stat.points}"></td>
+
+    <td th:text="${stat.assists}"></td>
+
+    <td th:text="${stat.rebounds}"></td>
+
+    <td>
+
+        <a th:href="@{/statistics/edit/{id}(id=${stat.id})}"
+           class="btn edit">
+            Edit
+        </a>
+
+        <a th:href="@{/statistics/delete/{id}(id=${stat.id})}"
+           class="btn hapus">
+            Hapus
+        </a>
+
+    </td>
+
+</tr>
+
+</table>
+
+<br>
+
+<a href="/dashboard">
+    Kembali ke Dashboard
+</a>
+
+</body>
+</html>
