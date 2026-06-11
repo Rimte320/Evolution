@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Data Attendance</title>
+
+    <style>
+
+        body{
+            font-family: Arial;
+            margin:40px;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+        }
+
+        th, td{
+            border:1px solid black;
+            padding:10px;
+            text-align:center;
+        }
+
+        th{
+            background:#ddd;
+        }
+
+        .btn{
+            padding:8px 12px;
+            text-decoration:none;
+            color:white;
+            border-radius:5px;
+        }
+
+        .tambah{
+            background:green;
+        }
+
+        .edit{
+            background:orange;
+        }
+
+        .hapus{
+            background:red;
+        }
+
+    </style>
+
+</head>
+<body>
+
+<h2>Data Attendance</h2>
+
+<a href="/attendance/new"
+   class="btn tambah">
+   Tambah Attendance
+</a>
+
+<br><br>
+
+<table>
+
+<tr>
+    <th>ID</th>
+    <th>Nama Player</th>
+    <th>Tanggal</th>
+    <th>Status</th>
+    <th>Aksi</th>
+</tr>
+
+<tr th:each="attendance : ${attendances}">
+
+    <td th:text="${attendance.id}"></td>
+
+    <td th:text="${attendance.player.nama}"></td>
+
+    <td th:text="${attendance.tanggal}"></td>
+
+    <td th:text="${attendance.status}"></td>
+
+    <td>
+
+        <a th:href="@{/attendance/edit/{id}(id=${attendance.id})}"
+           class="btn edit">
+           Edit
+        </a>
+
+        <a th:href="@{/attendance/delete/{id}(id=${attendance.id})}"
+           class="btn hapus">
+           Hapus
+        </a>
+
+    </td>
+
+</tr>
+
+</table>
+
+<br>
+
+<a href="/dashboard">
+    Kembali ke Dashboard
+</a>
+
+</body>
+</html>
