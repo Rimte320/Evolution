@@ -12,14 +12,14 @@
         }
 
         body{
-            font-family: Arial, sans-serif;
+            font-family:Arial, sans-serif;
             background:#f4f6f9;
         }
 
         .header{
             background:#1e3a8a;
             color:white;
-            padding:20px;
+            padding:25px;
         }
 
         .header h1{
@@ -32,34 +32,26 @@
 
         .card-container{
             display:flex;
-            gap:20px;
             flex-wrap:wrap;
+            gap:20px;
         }
 
         .card{
             background:white;
-            width:250px;
+            width:220px;
             padding:20px;
             border-radius:10px;
             box-shadow:0 2px 10px rgba(0,0,0,0.1);
+            text-align:center;
         }
 
         .card h3{
             margin-bottom:10px;
-            color:#333;
         }
 
         .card h2{
             color:#2563eb;
-            margin-bottom:10px;
-        }
-
-        .info-box{
-            background:white;
-            margin-top:20px;
-            padding:20px;
-            border-radius:10px;
-            box-shadow:0 2px 10px rgba(0,0,0,0.1);
+            font-size:32px;
         }
 
         .menu{
@@ -79,7 +71,6 @@
             color:white;
             text-decoration:none;
             border-radius:5px;
-            transition:0.3s;
         }
 
         .menu a:hover{
@@ -94,74 +85,95 @@
             background:#b91c1c !important;
         }
 
+        .info{
+            background:white;
+            padding:20px;
+            margin-top:20px;
+            border-radius:10px;
+            box-shadow:0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        footer{
+            margin-top:40px;
+            text-align:center;
+            color:gray;
+            padding:20px;
+        }
+
     </style>
 
 </head>
 <body>
 
-    <div class="header">
-        <h1>🏀 Club Evolution Management System</h1>
-        <p>Dashboard Administrator</p>
+<div class="header">
+    <h1>🏀 Club Evolution Management System</h1>
+    <p>Dashboard Administrator</p>
+</div>
+
+<div class="container">
+
+    <div class="card-container">
+
+        <div class="card">
+            <h3>🏀 Total Player</h3>
+            <h2 th:text="${totalPlayer}">0</h2>
+        </div>
+
+        <div class="card">
+            <h3>👨‍🏫 Total Coach</h3>
+            <h2 th:text="${totalCoach}">0</h2>
+        </div>
+
+        <div class="card">
+            <h3>📅 Attendance</h3>
+            <h2 th:text="${totalAttendance}">0</h2>
+        </div>
+
+        <div class="card">
+            <h3>🏆 Match</h3>
+            <h2 th:text="${totalMatch}">0</h2>
+        </div>
+
+        <div class="card">
+            <h3>📊 Statistic</h3>
+            <h2 th:text="${totalStatistic}">0</h2>
+        </div>
+
     </div>
 
-    <div class="container">
-
-       <div class="card-container">
-
-    <div class="card">
-        <h3>Total Player</h3>
-        <h2 th:text="${totalPlayer}">0</h2>
-        <p>Jumlah pemain terdaftar</p>
+    <div class="info">
+        <h2>Informasi Sistem</h2>
+        <br>
+        <p>
+            Sistem Informasi Manajemen Club Evolution digunakan untuk
+            mengelola data pemain, pelatih, absensi, pertandingan,
+            dan statistik pemain secara terintegrasi.
+        </p>
     </div>
 
-    <div class="card">
-        <h3>Total Coach</h3>
-        <h2 th:text="${totalCoach}">0</h2>
-        <p>Jumlah pelatih aktif</p>
-    </div>
+    <div class="menu">
 
-    <div class="card">
-        <h3>Total Match</h3>
-        <h2>0</h2>
-        <p>Jadwal pertandingan</p>
+        <h2>Menu Utama</h2>
+
+        <a href="/players">Player</a>
+
+        <a href="/coach">Coach</a>
+
+        <a href="/attendance">Attendance</a>
+
+        <a href="/matches">Match</a>
+
+        <a href="/statistics">Statistic</a>
+
+        <a href="/logout" class="logout">Logout</a>
+
     </div>
 
 </div>
-        <div class="info-box">
 
-            <h2>Informasi Sistem</h2>
-
-            <br>
-
-            <p>
-                Selamat datang di Sistem Informasi Manajemen Club Evolution.
-                Sistem ini digunakan untuk mengelola data pemain,
-                pelatih, absensi, statistik pertandingan, dan jadwal pertandingan.
-            </p>
-
-        </div>
-
-        <div class="menu">
-
-            <h2>Menu Utama</h2>
-
-            <a href="/players">Player</a>
-
-            <a href="#">Users</a>
-
-             <a href="/coach">Coach</a>
-
-            <a href="/attendance">Attendance</a>
-
-            <a href="/statistics">Statistics</a>
-
-            <a href="/matches">Match Schedule</a>
-
-            <a href="/logout" class="logout">Logout</a>
-
-        </div>
-
-    </div>
+<footer>
+    © 2026 Club Evolution Management System
+</footer>
 
 </body>
 </html>

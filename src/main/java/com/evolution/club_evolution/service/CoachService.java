@@ -14,8 +14,13 @@ public class CoachService {
     @Autowired
     private CoachRepository coachRepository;
 
-    // Tampilkan semua coach
+    // Untuk CoachController
     public List<Coach> getAllCoach() {
+        return coachRepository.findAll();
+    }
+
+    // Untuk DashboardController
+    public List<Coach> getAllCoaches() {
         return coachRepository.findAll();
     }
 

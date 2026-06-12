@@ -36,14 +36,28 @@ public class PlayerController {
     // Simpan player
     @PostMapping("/save")
     public String savePlayer(@ModelAttribute Player player) {
+
+        System.out.println("===== DATA PLAYER =====");
+        System.out.println("ID = " + player.getId());
+        System.out.println("Nama = " + player.getNama());
+
         playerService.savePlayer(player);
+
         return "redirect:/players";
     }
 
     // Form edit player
     @GetMapping("/edit/{id}")
     public String editPlayer(@PathVariable Long id, Model model) {
-        model.addAttribute("player", playerService.getPlayerById(id));
+
+        Player player = playerService.getPlayerById(id);
+
+        System.out.println("===== EDIT PLAYER =====");
+        System.out.println("ID = " + player.getId());
+        System.out.println("Nama = " + player.getNama());
+
+        model.addAttribute("player", player);
+
         return "player-form";
     }
 

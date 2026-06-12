@@ -5,8 +5,11 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 
-import com.evolution.club_evolution.repository.CoachRepository;
+import com.evolution.club_evolution.service.AttendanceService;
+import com.evolution.club_evolution.service.CoachService;
+import com.evolution.club_evolution.service.MatchService;
 import com.evolution.club_evolution.service.PlayerService;
+import com.evolution.club_evolution.service.StatisticService;
 
 @Controller
 public class DashboardController {
@@ -15,7 +18,16 @@ public class DashboardController {
     private PlayerService playerService;
 
     @Autowired
-    private CoachRepository coachRepository;
+    private CoachService coachService;
+
+    @Autowired
+    private AttendanceService attendanceService;
+
+    @Autowired
+    private MatchService matchService;
+
+    @Autowired
+    private StatisticService statisticService;
 
     @GetMapping("/dashboard")
     public String dashboard(Model model) {
@@ -24,10 +36,16 @@ public class DashboardController {
                 playerService.getAllPlayers().size());
 
         model.addAttribute("totalCoach",
-                coachRepository.count());
+                coachService.getAllCoaches().size());
 
-        model.addAttribute("players",
-                playerService.getAllPlayers());
+        model.addAttribute("totalAttendance",
+                attendanceService.getAllAttendances().size());
+
+        model.addAttribute("totalMatch",
+                matchService.getAllMatches().size());
+
+        model.addAttribute("totalStatistic",
+                statisticService.getAllStatistics().size());
 
         return "dashboard";
     }
