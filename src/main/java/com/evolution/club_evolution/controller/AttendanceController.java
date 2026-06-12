@@ -1,6 +1,8 @@
 package com.evolution.club_evolution.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -24,13 +26,21 @@ public class AttendanceController {
     private PlayerService playerService;
 
     @GetMapping
-    public String listAttendance(Model model) {
+public String listAttendance(Model model) {
 
-        model.addAttribute("attendances",
-                attendanceService.getAllAttendances());
+    model.addAttribute("attendances",
+            attendanceService.getAllAttendances());
 
-        return "attendance-list";
-    }
+    Authentication auth =
+            SecurityContextHolder.getContext().getAuthentication();
+
+    String role =
+            auth.getAuthorities().iterator().next().getAuthority();
+
+    model.addAttribute("role", role);
+
+    return "attendance-list";
+}
 
     @GetMapping("/new")
     public String showCreateForm(Model model) {

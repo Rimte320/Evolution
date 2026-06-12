@@ -98,7 +98,18 @@
 
 <br>
 
-<a href="/dashboard">
+<a th:if="${role == 'ROLE_ADMIN'}"
+   href="/dashboard">
+    Kembali ke Dashboard
+</a>
+
+<a th:if="${role == 'ROLE_COACH'}"
+   href="/coach/dashboard">
+    Kembali ke Dashboard
+</a>
+
+<a th:if="${role == 'ROLE_PLAYER'}"
+   href="/player/dashboard">
     Kembali ke Dashboard
 </a>
 

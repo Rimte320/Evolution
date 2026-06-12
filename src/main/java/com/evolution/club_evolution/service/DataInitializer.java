@@ -20,19 +20,32 @@ public class DataInitializer implements CommandLineRunner {
     }
 
     @Override
-    public void run(String... args) {
+public void run(String... args) {
 
-        if (userRepository.count() == 0) {
+    if (userRepository.count() == 0) {
 
-            User admin = new User();
-            admin.setUsername("admin");
-            admin.setPassword(passwordEncoder.encode("admin123"));
-            admin.setRole("ADMIN");
-            admin.setNama("Administrator");
+        User admin = new User();
+        admin.setUsername("admin");
+        admin.setPassword(passwordEncoder.encode("admin123"));
+        admin.setRole("ADMIN");
+        admin.setNama("Administrator");
+        userRepository.save(admin);
 
-            userRepository.save(admin);
+        User coach = new User();
+        coach.setUsername("coach");
+        coach.setPassword(passwordEncoder.encode("coach123"));
+        coach.setRole("COACH");
+        coach.setNama("Coach Evolution");
+        userRepository.save(coach);
 
-            System.out.println("Admin default berhasil dibuat");
+        User player = new User();
+        player.setUsername("player");
+        player.setPassword(passwordEncoder.encode("player123"));
+        player.setRole("PLAYER");
+        player.setNama("Player Evolution");
+        userRepository.save(player);
+
+        System.out.println("Default users berhasil dibuat");
         }
     }
 }

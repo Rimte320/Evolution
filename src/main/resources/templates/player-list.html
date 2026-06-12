@@ -83,8 +83,19 @@
     + Tambah Player
 </a>
 
-<a href="/dashboard" class="btn dashboard">
-    Dashboard
+<a th:if="${role == 'ROLE_ADMIN'}"
+   href="/dashboard">
+    Kembali ke Dashboard
+</a>
+
+<a th:if="${role == 'ROLE_COACH'}"
+   href="/coach/dashboard">
+    Kembali ke Dashboard
+</a>
+
+<a th:if="${role == 'ROLE_PLAYER'}"
+   href="/player/dashboard">
+    Kembali ke Dashboard
 </a>
 
 <br><br>
