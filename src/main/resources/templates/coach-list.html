@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <title>Data Coach</title>
 
     <style>
@@ -108,11 +109,39 @@
                 Edit
             </a>
 
-            <a th:href="@{/coach/delete/{id}(id=${coach.id})}"
-               class="btn hapus"
-               onclick="return confirm('Yakin ingin menghapus coach ini?')">
-                Hapus
-            </a>
+            <a href="#"
+   class="btn hapus"
+   th:onclick="'hapusCoach(' + ${coach.id} + ')'">
+    Hapus
+</a>
+
+    <script>
+
+function hapusCoach(id){
+
+    Swal.fire({
+        title: 'Yakin ingin menghapus?',
+        text: 'Data coach akan dihapus permanen!',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#d33',
+        cancelButtonColor: '#3085d6',
+        confirmButtonText: 'Ya, Hapus',
+        cancelButtonText: 'Batal'
+    }).then((result) => {
+
+        if(result.isConfirmed){
+
+            window.location.href =
+            '/coach/delete/' + id;
+
+        }
+
+    });
+
+}
+
+</script>
 
         </td>
 
