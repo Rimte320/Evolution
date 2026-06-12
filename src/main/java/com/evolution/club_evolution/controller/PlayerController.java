@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import com.evolution.club_evolution.entity.Player;
 import com.evolution.club_evolution.service.PlayerService;
@@ -20,11 +21,28 @@ public class PlayerController {
     private PlayerService playerService;
 
     // Tampilkan daftar player
-    @GetMapping
-    public String listPlayers(Model model) {
-        model.addAttribute("players", playerService.getAllPlayers());
-        return "player-list";
+  @GetMapping
+public String listPlayers(
+        @RequestParam(required = false) String keyword,
+        Model model) {
+
+    if (keyword != null && !keyword.isEmpty()) {
+
+        model.addAttribute(
+                "players",
+                playerService.searchPlayer(keyword));
+
+    } else {
+
+        model.addAttribute(
+                "players",
+                playerService.getAllPlayers());
     }
+
+    model.addAttribute("keyword", keyword);
+
+    return "player-list";
+}
 
     // Form tambah player
     @GetMapping("/new")

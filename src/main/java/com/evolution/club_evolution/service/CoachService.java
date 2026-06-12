@@ -14,27 +14,26 @@ public class CoachService {
     @Autowired
     private CoachRepository coachRepository;
 
-    // Untuk CoachController
     public List<Coach> getAllCoach() {
         return coachRepository.findAll();
     }
 
-    // Untuk DashboardController
     public List<Coach> getAllCoaches() {
         return coachRepository.findAll();
     }
 
-    // Simpan coach
     public Coach saveCoach(Coach coach) {
         return coachRepository.save(coach);
     }
 
-    // Cari coach berdasarkan id
     public Coach getCoachById(Long id) {
         return coachRepository.findById(id).orElse(null);
     }
 
-    // Hapus coach
+    public List<Coach> searchCoach(String keyword) {
+        return coachRepository.findByNamaContainingIgnoreCase(keyword);
+    }
+
     public void deleteCoach(Long id) {
         coachRepository.deleteById(id);
     }

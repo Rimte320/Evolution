@@ -61,6 +61,22 @@
 <body>
 
 <h2>🏀 Data Player Club Evolution</h2>
+<br>
+
+<form method="get" action="/players">
+
+    <input type="text"
+           name="keyword"
+           th:value="${keyword}"
+           placeholder="Cari Nama Player">
+
+    <button type="submit">
+        Cari
+    </button>
+
+</form>
+
+<br>
 
 <a href="/players/new" class="btn tambah">
     + Tambah Player

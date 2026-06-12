@@ -29,6 +29,11 @@ public class PlayerService {
         return playerRepository.findById(id).orElse(null);
     }
 
+    public List<Player> searchPlayer(String keyword) {
+    return playerRepository.findByNamaContainingIgnoreCase(keyword);
+    }
+
+
     // Hapus player
     public void deletePlayer(Long id) {
         playerRepository.deleteById(id);

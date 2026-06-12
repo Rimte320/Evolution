@@ -57,6 +57,22 @@
 <body>
 
 <h2>🏀 Data Coach Club Evolution</h2>
+<br>
+
+<form method="get" action="/coach">
+
+    <input type="text"
+           name="keyword"
+           th:value="${keyword}"
+           placeholder="Cari Nama Coach">
+
+    <button type="submit">
+        Cari
+    </button>
+
+</form>
+
+<br>
 
 <a href="/coach/new" class="btn tambah">
     + Tambah Coach
